@@ -30,16 +30,9 @@ class Slot{
     } // end if
   } // end findPotentialNums
   
-  boolean hasNakedSingle(){
+  boolean isNakedSingle(){
     return potentialNums.size() == 1;
-  } // end hasNakedSingle
-  
-  String nakedSingleCheck(){
-    if(hasNakedSingle()){
-      return potentialNums.get(0);
-    } // end if
-    return null;
-  } // end nakedSingleCheck
+  } // end isNakedSingle
   
   String render(){
     return num;

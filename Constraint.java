@@ -21,6 +21,64 @@ abstract class Constraint{
     } // end for
   } // end findMissingNums
   
+  boolean findHiddenSingle(){
+    for(String currentNum : missingNums){
+      Slot possibleSlot = null;
+      int counter = 0;
+      
+      for(Slot slot : slots){
+        if(!slot.getPlaced() && slot.potentialNums.contains(currentNum)){
+          counter++;
+          possibleSlot = slot;
+        } // end if
+      } // end for
+      if(counter == 1){
+        possibleSlot.placeSolver(currentNum);
+        return true;
+      }
+    }
+    return false;
+  } // end findHiddenSingle
+  
+  boolean findNakedPairs(){
+    for(int i = 0; i < slots.size(); i++){
+      Slot pairA = slots.get(i);
+      
+      if(pairA.getPlaced() || pairA.potentialNums.size() != 2){
+        continue;
+      } // end if
+      
+      for(int j = i + 1; j < slots.size(); j++){
+        boolean changed = false;
+        Slot pairB = slots.get(j);
+        
+        if(pairB.getPlaced() || pairB.potentialNums.size() != 2){
+          continue;
+        } // end if
+        
+        if(!pairA.potentialNums.equals(pairB.potentialNums)){
+          continue;
+        } // end if
+        
+        for(Slot notPair : slots){
+          if(notPair == pairA || notPair == pairB || notPair.getPlaced()){
+            continue;
+          } // end if
+          
+          if(notPair.potentialNums.removeAll(pairA.potentialNums)){
+            changed = true;
+          } // end if
+        } // end for
+        
+        if(changed){
+          return true;
+        }
+      } // end for
+    } // end for
+    
+    return false;
+  } // end findNakedPairs
+  
   boolean hasDuplicates(){
     Vector<String> seen = new Vector<>();
     

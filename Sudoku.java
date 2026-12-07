@@ -3,10 +3,11 @@ import java.util.*;
 public class Sudoku{
   Board sudokuBoard = new Board();
   
-  public void main(String[] args) {
-    sudokuBoard.init();
-    sudokuBoard.render();
-    start();
+  public static void main(String[] args){
+    Sudoku sudoku = new Sudoku();
+    sudoku.sudokuBoard.init();
+    sudoku.sudokuBoard.render();
+    sudoku.start();
   } // end main
   
   void demonstrationMode(){
@@ -22,31 +23,35 @@ public class Sudoku{
         keepGoing = false;
       } // end if
       else if(input == 1){
-        //System.out.print("Input Mode\n");
         keepGoing = false;
-        clear();
-        sudokuBoard.demonstrateSolve();
-        sudokuBoard.render();
+        sudokuBoard.demonstrateCheating();
+        while(!sudokuBoard.isSolved){
+          userInterface.reset();
+          userInterface.nextLine();
+          sudokuBoard.update();
+        }
       } // end else if
       else if(input == 2){
-        //System.out.print("Demonstration Mode\n");
         keepGoing = false;
-        clear();
         sudokuBoard.demonstrateError();
-        sudokuBoard.render();
+        sudokuBoard.update();
+      } // end else if
+      else if(input == 3){
+        keepGoing = false;
+        sudokuBoard.demonstrateSolve();
+        while(!sudokuBoard.isSolved){
+          userInterface.reset();
+          userInterface.nextLine();
+          sudokuBoard.update();
+        } // end while
       } // end else if
     } // end while
+    System.out.print("\n       \u001B[32mCONGRATULATIONS!\n       \u001B[1;31mA CHEATER IS YOU!\n\u001B[0m");
   } // end demonstrationMode
   
   void inputMode(){
-    clear();
-    sudokuBoard.render();
+    sudokuBoard.update();
   } // end inputMode
-  
-  void clear(){
-    System.out.print("\033[H\033[2J");
-    System.out.flush();
-  } // end clear
   
   public void start(){
     boolean keepGoing = true;
